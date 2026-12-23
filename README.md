@@ -248,7 +248,11 @@ See [SUPPORT.md](SUPPORT.md) for the complete CrewAI/Python support matrix, 0.x 
 
 ## 🤝 Contributing
 
-Contributions are welcome! Check out our development guide for setup instructions and coding standards.
+Contributions are welcome, from first-timers too.
+
+- Pick a [good first issue](https://github.com/neul-labs/fast-crewai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or a [help wanted](https://github.com/neul-labs/fast-crewai/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issue. Each one names the files involved and has a "Done when" checklist.
+- Comment "I'd like to take this" to claim it, then open a pull request that says `Fixes #N`.
+- Setup, test commands and review expectations are in [CONTRIBUTING.md](CONTRIBUTING.md). Questions go to [Discussions](https://github.com/neul-labs/fast-crewai/discussions).
 
 ## 📄 License
 

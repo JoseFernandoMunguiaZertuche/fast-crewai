@@ -80,8 +80,12 @@ For security matters, report privately through [Report a vulnerability](https://
 
 - All open work is on the Neul Labs roadmap board: https://github.com/orgs/neul-labs/projects/1. Each item has a priority (P0 is most urgent) and a size (S is under two hours, M about a day, L several days).
 - `good first issue` marks small, self-contained work. `help wanted` means the maintainers would welcome a contribution. `agent-ready` issues name the files involved and have "Done when" criteria, so they suit a coding agent.
-- Comment on an issue to claim it before you start, and link it from your pull request.
+- **Claiming work:** comment "I'd like to take this" on the issue. If nobody has claimed it, it is yours. If there is no update from you for 7 days, the issue is released and someone else may take it; comment again if you are still on it.
+- One issue per pull request; link it with `Fixes #N`. Small pull requests are reviewed and merged fastest.
+- Good places to start: [good first issues](https://github.com/neul-labs/fast-crewai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [help wanted](https://github.com/neul-labs/fast-crewai/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Track labels (`track: agent-frameworks`, `track: rust-performance`, `track: docs-and-content`) group issues by the skills they need.
+- Many bugs here differ between the Rust extension and the Python fallback. When you fix one path, add a test that runs both (see `tests/test_parity.py`).
 - Build, test and lint commands for this repository are in `CLAUDE.md`.
 - Ask questions in the Q&A category of this repository's [Discussions](https://github.com/neul-labs/fast-crewai/discussions).
 - The organization-wide [contributing guide](https://github.com/neul-labs/.github/blob/main/CONTRIBUTING.md) and [code of conduct](https://github.com/neul-labs/.github/blob/main/CODE_OF_CONDUCT.md) also apply.
 - If you'd like ongoing guidance while you contribute, see the [Open Source Mentorship Programme](https://github.com/orgs/neul-labs/discussions/1).
+- Merged pull requests are credited in release notes and on [neul-labs/talent](https://github.com/neul-labs/talent), which links each contributor's profile to their merged work.

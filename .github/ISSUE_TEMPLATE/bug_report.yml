@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Fast-CrewAI does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Keep API keys, tokens and private data out of the report.
+        Security issues go through [Report a vulnerability](https://github.com/neul-labs/fast-crewai/security/advisories/new), not here (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A short script or command. No LLM API calls if you can avoid them.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output or traceback
+      render: text
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Shim (import fast_crewai.shim)
+        - Memory (AcceleratedMemoryStorage)
+        - Database / FTS5 search (AcceleratedSQLiteWrapper)
+        - Tools (AcceleratedToolExecutor)
+        - Tasks (AcceleratedTaskExecutor)
+        - Serialization (AgentMessage)
+        - CLI (fast-crewai status / env / bench / info)
+        - Rust extension build (maturin, PyO3)
+        - Docs / examples
+    validations:
+      required: true
+  - type: dropdown
+    id: path
+    attributes:
+      label: Which code path?
+      description: "`fast-crewai status` shows whether the Rust extension loaded. Many bugs differ between the two paths."
+      options:
+        - Rust extension loaded
+        - Python fallback
+        - Both / not sure
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: fast-crewai version (or commit), CrewAI version, Python version, OS.
+    validations:
+      required: true

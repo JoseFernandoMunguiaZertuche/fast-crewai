@@ -272,50 +272,8 @@ def _patch_memory_components() -> tuple[int, int]:
 
 
 def _patch_task_components() -> tuple[int, int]:
-    """
-    Patch task-related components with dynamically inherited accelerated classes.
-
-    Uses dynamic inheritance to create accelerated versions that properly inherit
-    from CrewAI's Task and Crew classes.
-    """
-    patches_applied = 0
-    patches_failed = 0
-
-    try:
-        from fast_crewai.tasks import AcceleratedCrew, AcceleratedTask
-
-        # Only patch if the accelerated classes were successfully created
-        if AcceleratedTask is not None:
-            task_patches = [
-                ("crewai.task", "Task", AcceleratedTask),
-            ]
-
-            for module_path, class_name, new_class in task_patches:
-                if _monkey_patch_class(module_path, class_name, new_class, "tasks"):
-                    patches_applied += 1
-                else:
-                    patches_failed += 1
-
-        if AcceleratedCrew is not None:
-            crew_patches = [
-                ("crewai.crew", "Crew", AcceleratedCrew),
-            ]
-
-            for module_path, class_name, new_class in crew_patches:
-                if _monkey_patch_class(module_path, class_name, new_class, "tasks"):
-                    patches_applied += 1
-                else:
-                    patches_failed += 1
-
-    except ImportError:
-        # CrewAI not installed, skip patching
-        pass
-    except Exception as e:
-        _logger.warning(f"Task component patching failed: {e}")
-        patches_failed += 1
-
-    return patches_applied, patches_failed
-
+    """Task and Crew passthrough classes are deprecated and no longer patched."""
+    return 0, 0
 
 def _patch_database_components() -> tuple[int, int]:
     """Patch database-related components."""

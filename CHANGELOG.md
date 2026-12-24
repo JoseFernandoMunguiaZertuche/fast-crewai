@@ -36,6 +36,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 
 ### Deprecated
 
+- `AcceleratedTask` and `AcceleratedCrew` now emit `DeprecationWarning` on construction and are no longer installed by the shim.
 - `fast_crewai.tools.AcceleratedBaseTool` and `AcceleratedStructuredTool` now emit a
   `DeprecationWarning`. They only call CrewAI's own methods and will be removed in a
   future minor release ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).

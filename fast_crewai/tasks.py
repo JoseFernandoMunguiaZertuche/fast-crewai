@@ -8,6 +8,7 @@ and Crew classes with performance optimizations while maintaining full API compa
 import asyncio
 import logging
 import os
+import warnings
 from typing import Any, Optional
 
 from ._constants import HAS_ACCELERATION_IMPLEMENTATION
@@ -43,15 +44,20 @@ def create_accelerated_task():
 
         class AcceleratedTask(_OriginalTask):
             """
-            Accelerated version of CrewAI's Task.
+            Deprecated passthrough subclass of CrewAI's Task.
 
-            This class inherits from Task and overrides performance-critical
-            methods with Rust-accelerated versions while maintaining full API
-            compatibility.
+            Its methods call Task's own methods unchanged.
             """
 
             def __init__(self, *args, **kwargs):
-                """Initialize with acceleration support."""
+                """Initialize (deprecated passthrough)."""
+                warnings.warn(
+                    "AcceleratedTask is deprecated and will be removed in a future minor release. "
+                    "It only calls CrewAI's own methods and adds no acceleration; subclass "
+                    "CrewAI's Task directly instead.",
+                    DeprecationWarning,
+                    stacklevel=2,
+                )
                 super().__init__(*args, **kwargs)
                 self._acceleration_enabled = os.getenv("FAST_CREWAI_TASKS", "auto").lower() in (
                     "true",
@@ -60,11 +66,7 @@ def create_accelerated_task():
                 self._execution_count = 0
 
             def execute(self, *args, **kwargs):
-                """
-                Accelerated version of execute method.
-
-                This method wraps the original execute with performance optimizations.
-                """
+                """Execute the task using CrewAI's Task implementation."""
                 if self._acceleration_enabled and _RUST_AVAILABLE:
                     # Use acceleration if available
                     self._execution_count += 1
@@ -77,11 +79,7 @@ def create_accelerated_task():
                     return super().execute(*args, **kwargs)
 
             async def execute_async(self, *args, **kwargs):
-                """
-                Accelerated version of async execute method.
-
-                This method wraps the original async execute with performance optimizations.
-                """
+                """Execute the task asynchronously using CrewAI's Task implementation."""
                 if self._acceleration_enabled and _RUST_AVAILABLE:
                     # Use acceleration if available
                     return await super().execute_async(*args, **kwargs)
@@ -114,15 +112,20 @@ def create_accelerated_crew():
 
         class AcceleratedCrew(_OriginalCrew):
             """
-            Accelerated version of CrewAI's Crew.
+            Deprecated passthrough subclass of CrewAI's Crew.
 
-            This class inherits from Crew and overrides performance-critical
-            methods with Rust-accelerated versions while maintaining full API
-            compatibility.
+            Its methods call Crew's own methods unchanged.
             """
 
             def __init__(self, *args, **kwargs):
-                """Initialize with acceleration support."""
+                """Initialize (deprecated passthrough)."""
+                warnings.warn(
+                    "AcceleratedCrew is deprecated and will be removed in a future minor release. "
+                    "It only calls CrewAI's own methods and adds no acceleration; subclass "
+                    "CrewAI's Crew directly instead.",
+                    DeprecationWarning,
+                    stacklevel=2,
+                )
                 super().__init__(*args, **kwargs)
                 self._acceleration_enabled = os.getenv("FAST_CREWAI_TASKS", "auto").lower() in (
                     "true",
@@ -130,11 +133,7 @@ def create_accelerated_crew():
                 )
 
             def kickoff(self, *args, **kwargs):
-                """
-                Accelerated version of kickoff method.
-
-                This method wraps the original kickoff with performance optimizations.
-                """
+                """Kick off the crew using CrewAI's Crew implementation."""
                 if self._acceleration_enabled and _RUST_AVAILABLE:
                     # Use acceleration if available
                     # Future: add Rust-accelerated orchestration here
@@ -143,11 +142,7 @@ def create_accelerated_crew():
                     return super().kickoff(*args, **kwargs)
 
             async def kickoff_async(self, *args, **kwargs):
-                """
-                Accelerated version of async kickoff method.
-
-                This method wraps the original async kickoff with performance optimizations.
-                """
+                """Kick off the crew asynchronously using CrewAI's Crew implementation."""
                 if self._acceleration_enabled and _RUST_AVAILABLE:
                     # Use acceleration if available
                     return await super().kickoff_async(*args, **kwargs)

@@ -6,6 +6,7 @@ and Crew classes with performance optimizations while maintaining full API compa
 """
 
 import asyncio
+import inspect
 import logging
 import os
 from typing import Any, Optional
@@ -486,11 +487,9 @@ class AcceleratedTaskExecutor:
 
         self._active_tasks += 1
         try:
-            # Execute the task
-            if asyncio.iscoroutinefunction(task_func):
-                result = await task_func(*args, **kwargs)
-            else:
-                result = task_func(*args, **kwargs)
+            result = task_func(*args, **kwargs)
+            if inspect.isawaitable(result):
+                result = await result
             return result
         finally:
             self._active_tasks -= 1

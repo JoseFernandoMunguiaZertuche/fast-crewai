@@ -6,6 +6,7 @@ and Crew classes with performance optimizations while maintaining full API compa
 """
 
 import asyncio
+import inspect
 import logging
 import os
 from typing import Any, Optional
@@ -198,6 +199,7 @@ class AcceleratedTaskExecutor:
                      environment variables.
         """
         self.max_concurrent_tasks = max_concurrent_tasks
+        self._semaphore = None
 
         # Check if Rust implementation should be used
         if use_rust is None:
@@ -480,20 +482,17 @@ class AcceleratedTaskExecutor:
         Returns:
             Result of the task execution
         """
-        # Check concurrent task limit
-        if self._active_tasks >= self.max_concurrent_tasks:
-            raise Exception("Maximum concurrent tasks limit reached")
-
-        self._active_tasks += 1
-        try:
-            # Execute the task
-            if asyncio.iscoroutinefunction(task_func):
-                result = await task_func(*args, **kwargs)
-            else:
+        if self._semaphore is None:
+            self._semaphore = asyncio.Semaphore(self.max_concurrent_tasks)
+        async with self._semaphore:
+            self._active_tasks += 1
+            try:
                 result = task_func(*args, **kwargs)
-            return result
-        finally:
-            self._active_tasks -= 1
+                if inspect.isawaitable(result):
+                    result = await result
+                return result
+            finally:
+                self._active_tasks -= 1
 
     @property
     def implementation(self) -> str:

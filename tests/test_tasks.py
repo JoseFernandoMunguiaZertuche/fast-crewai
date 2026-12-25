@@ -269,3 +269,13 @@ class TestExecutionOrder:
         with pytest.raises(ValueError, match="Circular dependency detected in tasks"):
             executor.get_execution_order()
         assert executor._use_rust is use_rust
+
+
+def test_rust_task_executor_clear_resets_stats():
+    """Clearing tasks also resets execution statistics."""
+    core = pytest.importorskip("fast_crewai._core")
+    executor = core.RustTaskExecutor()
+    executor.register_task("task-1", [])
+    executor.clear()
+    stats = executor.get_stats()
+    assert all(value == 0 for value in stats.values())

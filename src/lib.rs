@@ -892,6 +892,10 @@ impl RustTaskExecutor {
         })?;
 
         tasks.clear();
+        drop(tasks);
+        if let Ok(mut stats) = self.stats.lock() {
+            *stats = TaskExecutionStats::default();
+        }
         Ok(())
     }
 }

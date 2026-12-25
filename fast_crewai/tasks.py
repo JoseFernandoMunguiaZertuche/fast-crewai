@@ -5,7 +5,6 @@ This module provides accelerated task execution by wrapping CrewAI's Task
 and Crew classes with performance optimizations while maintaining full API compatibility.
 """
 
-import asyncio
 import inspect
 import logging
 import os

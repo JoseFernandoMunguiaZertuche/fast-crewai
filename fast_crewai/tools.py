@@ -211,6 +211,16 @@ AcceleratedStructuredTool = create_accelerated_structured_tool()
 
 
 # Legacy executor class (kept for backwards compatibility)
+def _args_to_key(arguments: Any) -> str:
+    """Canonicalize tool arguments so cache keys ignore key order."""
+    if isinstance(arguments, str):
+        try:
+            arguments = json.loads(arguments)
+        except json.JSONDecodeError:
+            return arguments
+    return json.dumps(arguments, sort_keys=True, separators=(",", ":"), default=str)
+
+
 class AcceleratedToolExecutor:
     """
     High-performance tool execution engine using Rust backend.
@@ -306,20 +316,15 @@ class AcceleratedToolExecutor:
         """
         if self._use_rust:
             try:
-                args_str = (
-                    json.dumps(arguments, default=str)
-                    if not isinstance(arguments, str)
-                    else arguments
-                )
+                args_str = _args_to_key(arguments)
                 return self._executor.validate_args(args_str)
             except Exception as e:
                 raise ValueError(f"Invalid arguments: {e}")
         else:
             # Python validation
             try:
-                if not isinstance(arguments, str):
-                    json.dumps(arguments, default=str)
-                else:
+                args_str = _args_to_key(arguments)
+                if isinstance(arguments, str):
                     json.loads(arguments)
                 return True
             except (json.JSONDecodeError, TypeError) as e:
@@ -347,9 +352,7 @@ class AcceleratedToolExecutor:
             Result of the tool execution
         """
         # Convert arguments to string format
-        args_str = (
-            json.dumps(arguments, default=str) if not isinstance(arguments, str) else arguments
-        )
+        args_str = _args_to_key(arguments)
 
         if self._use_rust:
             try:
@@ -407,9 +410,7 @@ class AcceleratedToolExecutor:
     ) -> Any:
         """Python implementation of tool execution for fallback."""
         # Convert arguments to string
-        args_str = (
-            json.dumps(arguments, default=str) if not isinstance(arguments, str) else arguments
-        )
+        args_str = _args_to_key(arguments)
         cache_key = f"{tool_name}:{args_str}"
         current_time = time.time()
 

@@ -19,6 +19,7 @@ from ._constants import HAS_ACCELERATION_IMPLEMENTATION
 # Configure module logger
 _logger = logging.getLogger(__name__)
 
+
 # Constants for configuration
 class DatabaseError(RuntimeError):
     """Error raised when a SQLite database operation fails."""

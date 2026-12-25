@@ -1,4 +1,5 @@
 import pytest
+
 from fast_crewai import DatabaseError
 
 

@@ -140,10 +140,15 @@ class AgentMessage:
             Deserialized AgentMessage instance
 
         Raises:
-            ValueError: If json_str exceeds maximum allowed size
+            ValueError: If json_str exceeds the maximum allowed size in UTF-8 bytes
         """
-        # Validate input size
-        if len(json_str) > MAX_JSON_SIZE:
+        # Validate input size in bytes
+        data_size = (
+            len(json_str.encode("utf-8", "surrogatepass"))
+            if isinstance(json_str, str)
+            else len(json_str)
+        )
+        if data_size > MAX_JSON_SIZE:
             raise ValueError(f"JSON string exceeds maximum allowed size ({MAX_JSON_SIZE} bytes)")
 
         # Check if Rust implementation should be used
@@ -309,10 +314,19 @@ class RustSerializer:
 
     def _python_deserialize_batch(self, json_strings: list) -> list:
         """Python implementation of batch deserialization for fallback."""
+        required = ("id", "sender", "recipient", "content", "timestamp")
         deserialized_messages = []
         for json_str in json_strings:
-            data = json.loads(json_str)
-            deserialized_messages.append(data)
+            try:
+                data = json.loads(json_str)
+            except json.JSONDecodeError as e:
+                raise ValueError(f"Invalid JSON: {e}") from None
+            if not isinstance(data, dict):
+                raise ValueError("Expected a JSON object")
+            missing = [field for field in required if field not in data]
+            if missing:
+                raise ValueError(f"Missing required field(s): {', '.join(missing)}")
+            deserialized_messages.append({field: data[field] for field in required})
         return deserialized_messages
 
 

@@ -56,6 +56,10 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 
 - Treat SQL `LIKE` wildcards literally in Python memory search ([#13](https://github.com/neul-labs/fast-crewai/pull/13)).
 - Return memory IDs as integers on the Rust path as well as the Python path ([#15](https://github.com/neul-labs/fast-crewai/pull/15)).
+- Keep `AcceleratedSQLiteWrapper` on the Rust path after a failed statement. SQL errors
+  are now raised as the extension reports them instead of being retried in Python, and
+  parameters the extension does not support use Python for that call only
+  ([#60](https://github.com/neul-labs/fast-crewai/issues/60)).
 - Quote search terms before passing them to FTS5 `MATCH`, so punctuation and
   operator-like words do not cause syntax errors or change query meaning
   ([#16](https://github.com/neul-labs/fast-crewai/pull/16)).
@@ -63,8 +67,15 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   in `get_execution_order()` ([#22](https://github.com/neul-labs/fast-crewai/pull/22)).
 - Match whole tokens for simple-word queries in Python memory search, aligning
   it with the Rust FTS5 path ([#28](https://github.com/neul-labs/fast-crewai/pull/28)).
+- Stop the shim from adding its class to a CrewAI module that no longer defines the target
+  class. `get_shim_status()` now reports such a patch as not applied
+  ([#69](https://github.com/neul-labs/fast-crewai/issues/69)).
 - Fold diacritics in simple-word Python memory searches to match FTS5
   `unicode61` behavior ([#29](https://github.com/neul-labs/fast-crewai/pull/29)).
+- Measure the 1 MB memory value limit and the 10 MB `AgentMessage.from_json()` limit in
+  UTF-8 bytes instead of characters, as their error messages say. Text with many non-ASCII
+  characters reaches the limits earlier than before
+  ([#52](https://github.com/neul-labs/fast-crewai/issues/52)).
 - Restrict CrewAI to `>=0.5.0,<1.10.0` so installation does not select a release
   whose memory APIs the shim does not support ([#2](https://github.com/neul-labs/fast-crewai/issues/2)).
 - Report the memory, tools, tasks and database components as available in

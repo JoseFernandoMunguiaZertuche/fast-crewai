@@ -271,11 +271,14 @@ class TestExecutionOrder:
         assert executor._use_rust is use_rust
 
 
-@pytest.mark.parametrize("method,args", [
-    ("mark_started", ()),
-    ("mark_completed", ()),
-    ("mark_failed", ("boom",)),
-])
+@pytest.mark.parametrize(
+    "method,args",
+    [
+        ("mark_started", ()),
+        ("mark_completed", ()),
+        ("mark_failed", ("boom",)),
+    ],
+)
 def test_python_mark_unknown_task_raises_value_error(method, args):
     from fast_crewai import AcceleratedTaskExecutor
 

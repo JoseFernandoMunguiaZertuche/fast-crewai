@@ -28,7 +28,7 @@ __author__ = "CrewAI"
 
 # Auto-enable acceleration if environment variable is set
 # Note: We do this after defining __version__ to avoid circular imports
-if os.environ.get("FAST_CREWAI_ACCELERATION") == "1":
+if os.environ.get("FAST_CREWAI_ACCELERATION", "").strip().lower() in ("1", "true", "yes", "on"):
     try:
         # Import locally to avoid circular imports
         def _enable_acceleration():

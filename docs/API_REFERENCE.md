@@ -345,8 +345,7 @@ Control component behavior through environment variables:
 
 ```bash
 # Global acceleration toggle
-export FAST_CREWAI_ACCELERATION=1    # Enable all acceleration
-export FAST_CREWAI_ACCELERATION=0    # Disable all acceleration
+export FAST_CREWAI_ACCELERATION=1    # Enable the shim (also true/yes/on)
 
 # Per-component control
 export FAST_CREWAI_MEMORY=true       # Memory acceleration

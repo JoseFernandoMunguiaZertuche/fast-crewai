@@ -158,7 +158,7 @@ Fine-tune your acceleration with environment variables:
 export FAST_CREWAI_ACCELERATION=1
 
 # Disable acceleration (for debugging)
-export FAST_CREWAI_ACCELERATION=0
+unset FAST_CREWAI_ACCELERATION  # leave the shim off
 
 # Control specific components
 export FAST_CREWAI_MEMORY=true    # Memory acceleration

@@ -229,6 +229,7 @@ def get_environment_info() -> dict:
         Dictionary with environment configuration information
     """
     return {
+        "FAST_CREWAI_ACCELERATION": os.getenv("FAST_CREWAI_ACCELERATION", ""),
         "FAST_CREWAI_MEMORY": os.getenv("FAST_CREWAI_MEMORY", "auto"),
         "FAST_CREWAI_TOOLS": os.getenv("FAST_CREWAI_TOOLS", "auto"),
         "FAST_CREWAI_TASKS": os.getenv("FAST_CREWAI_TASKS", "auto"),

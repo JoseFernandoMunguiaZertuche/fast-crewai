@@ -10,8 +10,7 @@ Fast-CrewAI uses environment variables for configuration. All variables are opti
 
 ```bash
 # Enable/disable all acceleration
-FAST_CREWAI_ACCELERATION=1    # Enable (default: auto-detect)
-FAST_CREWAI_ACCELERATION=0    # Disable completely
+FAST_CREWAI_ACCELERATION=1    # Enable the shim (also accepts true/yes/on)
 ```
 
 ### Component Control
@@ -43,21 +42,6 @@ FAST_CREWAI_TASKS=false       # Force disable
 FAST_CREWAI_SERIALIZATION=auto # Auto-detect (default)
 FAST_CREWAI_SERIALIZATION=true # Force enable
 FAST_CREWAI_SERIALIZATION=false # Force disable
-```
-
-### Performance Tuning
-
-Fine-tune performance for specific workloads:
-
-```bash
-# Connection pool size for database operations (default: 5)
-FAST_CREWAI_DATABASE_POOL_SIZE=10
-
-# Maximum recursion depth for tools (default: 100)  
-FAST_CREWAI_MAX_TOOL_RECURSION=50
-
-# Memory storage optimization level
-FAST_CREWAI_MEMORY_OPT_LEVEL=2  # 0=none, 1=basic, 2=aggressive (default)
 ```
 
 ## Programmatic Configuration
@@ -151,7 +135,8 @@ FAST_CREWAI_MEMORY=true
 FAST_CREWAI_DATABASE=true
 
 # Disable in production if issues arise
-FAST_CREWAI_ACCELERATION=auto  # Auto-detect and fallback gracefully
+# Acceleration stays off unless FAST_CREWAI_ACCELERATION=1/true/yes/on; per-component
+# FAST_CREWAI_*=false chooses the Python path for that component.
 ```
 
 ### Component Selection
@@ -198,13 +183,13 @@ print("Rust available:", is_acceleration_available())
 If performance is worse with acceleration:
 
 - Disable components individually to identify issues
-- Use `FAST_CREWAI_ACCELERATION=0` as a baseline
+- Leave `FAST_CREWAI_ACCELERATION` unset as a baseline (the shim stays off)
 - Consider increasing connection pool sizes for database-heavy workloads
 
 ### Compatibility Issues
 
 If experiencing compatibility problems:
 
-- Start with `FAST_CREWAI_ACCELERATION=auto` for safe fallbacks
+- Start with `FAST_CREWAI_ACCELERATION` unset and enable it explicitly when needed
 - Disable specific components that cause issues
 - Enable components one by one to identify the problematic component

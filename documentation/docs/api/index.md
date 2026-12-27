@@ -80,8 +80,7 @@ Control component behavior through environment variables:
 
 ```bash
 # Global toggle
-FAST_CREWAI_ACCELERATION=1    # Enable all
-FAST_CREWAI_ACCELERATION=0    # Disable all
+FAST_CREWAI_ACCELERATION=1    # Enable the shim (also true/yes/on)
 
 # Per-component control
 FAST_CREWAI_MEMORY=true

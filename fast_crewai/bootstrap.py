@@ -2,50 +2,49 @@
 """
 CrewAI Accelerate Bootstrap Script
 
-This script can be used to automatically shim fast-crewai components
-into CrewAI without requiring code changes.
+Enables the fast-crewai shim and then runs a Python script in the same process.
 
 Usage:
-    python -m fast_crewai.bootstrap
+    fast-crewai-bootstrap your_app.py [args...]
 
-Or set environment variable:
-    export FAST_CREWAI_ACCELERATION=1
-    python your_crewai_app.py
+With no arguments the usage is printed and the command exits with status 2.
 """
 
+import os
+import runpy
 import sys
+
+USAGE = "Usage: fast-crewai-bootstrap <script.py> [args...]"
 
 
 def bootstrap_acceleration():
-    """Bootstrap acceleration into CrewAI."""
+    """Enable acceleration in this process and print the shim summary."""
+    os.environ["FAST_CREWAI_ACCELERATION"] = "1"
     try:
-        # Check if CrewAI is already imported
-        if "crewai" in sys.modules:
-            print("⚠️  CrewAI already imported. Acceleration may not work fully.")
-            print("   Please import this bootstrap script before importing CrewAI.")
+        from fast_crewai.shim import enable_acceleration, get_shim_status
 
-        # Import and enable acceleration
-        from fast_crewai.shim import enable_acceleration
-
-        success = enable_acceleration()
-
-        if success:
-            print("\n🚀 CrewAI acceleration is now active!")
-            print("   No code changes required - your existing CrewAI code will run faster.")
-        else:
-            print("\n❌ Failed to enable acceleration.")
-
+        enable_acceleration()
+        status = get_shim_status()
+        print(f"fast-crewai shim: {status.get('summary', status)}")
+        return status
     except Exception as e:
-        print(f"❌ Error during bootstrap: {e}")
+        print(f"Error during bootstrap: {e}")
+        return None
 
 
 def main():
-    """Main entry point."""
-    if len(sys.argv) > 1 and sys.argv[1] == "--help":
-        print(__doc__)
+    """Run the target script with the shim enabled."""
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print(USAGE)
+        if not args:
+            sys.exit(2)
         return
 
+    script = args[0]
+    sys.argv = [script, *args[1:]]
     bootstrap_acceleration()
+    runpy.run_path(script, run_name="__main__")
 
 
 if __name__ == "__main__":

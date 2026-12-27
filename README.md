@@ -282,3 +282,6 @@ Fast-CrewAI is part of the Neul Labs accelerators family. Explore the rest of th
 | [fast-langgraph](https://fast-langgraph.neullabs.com) | Rust accelerators for LangGraph — Rust-backed checkpointing, state updates and caching. |
 | [fast-axolotl](https://fast-axolotl.neullabs.com) | Rust extensions for Axolotl fine-tuning — streaming data loading, hashing and packing. |
 | [fastagentic](https://fastagentic.neullabs.com) | Build agents with any framework; ship them with FastAgentic. |
+
+
+Run an app with the shim enabled in-process: `fast-crewai-bootstrap your_app.py [args...]`.

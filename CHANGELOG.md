@@ -42,6 +42,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   future minor release ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).
 
 ### Fixed
+- fast-crewai-bootstrap now runs the given script with the shim enabled instead of exiting.
 
 - `enable_acceleration(verbose=True)` no longer logs speed-up figures for patches
   CrewAI does not use; it logs the status summary instead

@@ -10,7 +10,7 @@ They do not automatically replace the standard CrewAI components.
 However, automatic shimming is available through:
 1. Environment variable: FAST_CREWAI_ACCELERATION=1
 2. Import hook: import fast_crewai.shim
-3. Bootstrap script: fast-crewai-bootstrap
+3. Bootstrap script: fast-crewai-bootstrap your_app.py [args...]
 
 The components automatically fall back to Python implementations when
 acceleration is not available, ensuring zero breaking changes.

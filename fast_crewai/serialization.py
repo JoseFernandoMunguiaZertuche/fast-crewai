@@ -180,15 +180,22 @@ class AgentMessage:
         # Python implementation
         try:
             data = json.loads(json_str)
-        except json.JSONDecodeError as e:
-            raise ValueError(f"Invalid JSON: {e}")
+        except (json.JSONDecodeError, TypeError) as e:
+            raise ValueError(f"Invalid JSON: {e}") from e
+
+        if not isinstance(data, dict):
+            raise ValueError("Message JSON must be an object")
+
+        missing = [key for key in ("id", "sender", "recipient", "content", "timestamp") if key not in data]
+        if missing:
+            raise ValueError(f"Message JSON is missing required fields: {', '.join(missing)}")
 
         return cls(
-            id=data["id"],
-            sender=data["sender"],
-            recipient=data["recipient"],
-            content=data["content"],
-            timestamp=data["timestamp"],
+            id=str(data["id"]),
+            sender=str(data["sender"]),
+            recipient=str(data["recipient"]),
+            content=str(data["content"]),
+            timestamp=int(data["timestamp"]),
             use_rust=False,
         )
 

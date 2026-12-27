@@ -139,15 +139,15 @@ def bench_cmd(verbose=False):
 
 def info_cmd(verbose=False):
     """Show performance improvement information."""
-    print("CrewAI Rust Integration Performance Improvements")
+    print("CrewAI Rust Integration Components")
     print("=" * 50)
 
     improvements = get_performance_improvements()
     for component, info in improvements.items():
         print(f"{component.capitalize()}:")
-        print(f"  Expected Improvement: {info['improvement']}")
-        print(f"  Description: {info['description']}")
-        print()
+        print(f"  {info['description']}")
+    print()
+    print("Run 'fast-crewai bench' or see BENCHMARK.md for measured numbers.")
 
 
 if __name__ == "__main__":

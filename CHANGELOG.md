@@ -29,6 +29,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   ([#26](https://github.com/neul-labs/fast-crewai/pull/26)).
 
 ### Changed
+- Removed hard-coded speed-up figures from the info output and deprecated benchmark_comparison().
 
 - `AcceleratedTaskExecutor.mark_started()`, `mark_completed()` and `mark_failed()` now raise `ValueError` for unknown task IDs on both the Rust and Python paths.
 - Standardize Neul Labs project metadata, documentation links, and navigation.

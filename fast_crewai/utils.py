@@ -144,81 +144,45 @@ def configure_accelerated_components(
 
 def get_performance_improvements() -> dict:
     """
-    Get expected performance improvements for each component.
+    Describe what each accelerated component does.
 
-    Returns:
-        Dictionary with expected performance improvements
+    No multipliers are claimed here; run ``fast-crewai bench`` or see
+    BENCHMARK.md for measured numbers.
     """
     return {
         "memory": {
-            "improvement": "10-20x",
-            "description": (
-                "Faster memory operations with SIMD-accelerated vector similarity calculations"
-            ),
+            "improvement": "measured by fast-crewai bench",
+            "description": "Rust memory storage with SQLite FTS5 search and cosine similarity",
         },
         "tools": {
-            "improvement": "2-5x",
-            "description": "Faster tool execution with stack safety and zero-cost error handling",
+            "improvement": "measured by fast-crewai bench",
+            "description": "Rust tool executor with argument validation and result caching",
         },
         "tasks": {
-            "improvement": "3-5x",
-            "description": "True concurrency with cancellable futures and work-stealing scheduler",
+            "improvement": "measured by fast-crewai bench",
+            "description": "Rust dependency graph and execution ordering",
         },
         "serialization": {
-            "improvement": "5-10x",
-            "description": "Zero-copy serialization with compile-time type safety",
+            "improvement": "measured by fast-crewai bench",
+            "description": "Rust AgentMessage serialization with JSON",
         },
         "database": {
-            "improvement": "3-5x",
-            "description": "Connection pooling and prepared statement caching",
+            "improvement": "measured by fast-crewai bench",
+            "description": "Rust SQLite wrapper with connection pooling",
         },
     }
 
 
 def benchmark_comparison(component: str) -> dict:
-    """
-    Get benchmark comparison data for a specific component.
+    """Deprecated: returns an empty dict. Use ``fast-crewai bench`` instead."""
+    import warnings
 
-    Args:
-        component: Component name ('memory', 'tools', 'tasks', 'serialization', 'database')
-
-    Returns:
-        Dictionary with benchmark comparison data
-    """
-    benchmarks = {
-        "memory": {
-            "python_avg_time": 0.05,  # seconds
-            "rust_avg_time": 0.002,  # seconds
-            "improvement_ratio": 25.0,
-            "operations_per_second": {"python": 20000, "rust": 500000},
-        },
-        "tools": {
-            "python_avg_time": 0.02,  # seconds
-            "rust_avg_time": 0.004,  # seconds
-            "improvement_ratio": 5.0,
-            "operations_per_second": {"python": 50000, "rust": 250000},
-        },
-        "tasks": {
-            "python_avg_time": 0.1,  # seconds
-            "rust_avg_time": 0.02,  # seconds
-            "improvement_ratio": 5.0,
-            "operations_per_second": {"python": 10000, "rust": 50000},
-        },
-        "serialization": {
-            "python_avg_time": 0.005,  # seconds
-            "rust_avg_time": 0.0005,  # seconds
-            "improvement_ratio": 10.0,
-            "operations_per_second": {"python": 200000, "rust": 2000000},
-        },
-        "database": {
-            "python_avg_time": 0.03,  # seconds
-            "rust_avg_time": 0.006,  # seconds
-            "improvement_ratio": 5.0,
-            "operations_per_second": {"python": 33000, "rust": 166000},
-        },
-    }
-
-    return benchmarks.get(component, {})
+    warnings.warn(
+        "benchmark_comparison() is deprecated; run 'fast-crewai bench' for measured results",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return {}
 
 
 def get_environment_info() -> dict:

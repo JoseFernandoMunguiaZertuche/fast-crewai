@@ -219,14 +219,10 @@ class TestInfo:
 
         improvements = utils.get_performance_improvements()
         assert sorted(improvements) == sorted(COMPONENTS)
-        assert "CrewAI Rust Integration Performance Improvements" in out
+        assert "CrewAI Rust Integration Components" in out
         for component in COMPONENTS:
             info = improvements[component]
-            assert (
-                f"{component.capitalize()}:\n"
-                f"  Expected Improvement: {info['improvement']}\n"
-                f"  Description: {info['description']}\n"
-            ) in out
+            assert f"{component.capitalize()}:\n  {info['description']}\n" in out
 
 
 class TestArguments:

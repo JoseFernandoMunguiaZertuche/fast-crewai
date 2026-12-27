@@ -7,6 +7,7 @@ and Crew classes with performance optimizations while maintaining full API compa
 
 import inspect
 import logging
+import time
 import os
 from typing import Any, Optional
 
@@ -229,6 +230,7 @@ class AcceleratedTaskExecutor:
                     "tasks_scheduled": 0,
                     "tasks_completed": 0,
                     "tasks_failed": 0,
+                    "total_execution_time_ms": 0,
                 }
         else:
             self._executor = None
@@ -239,6 +241,7 @@ class AcceleratedTaskExecutor:
                 "tasks_scheduled": 0,
                 "tasks_completed": 0,
                 "tasks_failed": 0,
+                "total_execution_time_ms": 0,
             }
 
     def register_task(self, task_id: str, dependencies: list = None) -> None:
@@ -449,7 +452,13 @@ class AcceleratedTaskExecutor:
                 self._use_rust = False
                 return task_ids  # Just return the IDs
         else:
-            return task_ids  # Python doesn't have true concurrent execution here
+            start = time.perf_counter()
+            try:
+                return task_ids  # Python doesn't have true concurrent execution here
+            finally:
+                self._stats["total_execution_time_ms"] += int(
+                    (time.perf_counter() - start) * 1000
+                )
 
     def get_stats(self) -> dict:
         """Get execution statistics."""
@@ -475,6 +484,7 @@ class AcceleratedTaskExecutor:
             "tasks_scheduled": 0,
             "tasks_completed": 0,
             "tasks_failed": 0,
+            "total_execution_time_ms": 0,
         }
 
     async def execute_task(self, task_func, *args, **kwargs) -> Any:

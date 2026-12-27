@@ -42,6 +42,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   future minor release ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).
 
 ### Fixed
+- The Python stats paths include `cache_hit_rate_percent` and `total_execution_time_ms`, matching the Rust path.
 
 - `enable_acceleration(verbose=True)` no longer logs speed-up figures for patches
   CrewAI does not use; it logs the status summary instead

@@ -502,7 +502,11 @@ class AcceleratedToolExecutor:
             return self._executor.get_stats()
         else:
             with self._cache_lock:
-                return self._stats.copy()
+                stats = self._stats.copy()
+                lookups = stats["cache_hits"] + stats["cache_misses"]
+                if lookups > 0:
+                    stats["cache_hit_rate_percent"] = (stats["cache_hits"] * 100) // lookups
+                return stats
 
     def clear_cache(self) -> int:
         """Clear the result cache. Returns number of entries cleared."""

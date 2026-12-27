@@ -42,6 +42,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   future minor release ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).
 
 ### Fixed
+- `__version__` is read from package metadata and `__author__` is Neul Labs.
 
 - `enable_acceleration(verbose=True)` no longer logs speed-up figures for patches
   CrewAI does not use; it logs the status summary instead

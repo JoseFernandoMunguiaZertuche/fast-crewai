@@ -23,8 +23,13 @@ import os
 _logger = logging.getLogger(__name__)
 
 # Version information
-__version__ = "0.1.5"
-__author__ = "CrewAI"
+try:
+    from importlib.metadata import version as _package_version
+
+    __version__ = _package_version("fast-crewai")
+except Exception:
+    __version__ = "0.1.5"
+__author__ = "Neul Labs"
 
 # Auto-enable acceleration if environment variable is set
 # Note: We do this after defining __version__ to avoid circular imports

@@ -42,6 +42,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   future minor release ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).
 
 ### Fixed
+- Makefile install targets use uv and the outdated run_tests.py was removed.
 
 - `enable_acceleration(verbose=True)` no longer logs speed-up figures for patches
   CrewAI does not use; it logs the status summary instead

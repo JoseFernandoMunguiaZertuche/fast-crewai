@@ -10,6 +10,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 ## [Unreleased]
 
 ### Added
+- Added runnable `examples/` for the Rust components with a subprocess test.
 
 - Add `AgentMessage.to_dict()` and `AgentMessage.from_dict()`, and compare
   messages by their five fields with `__eq__` (messages are unhashable, as

@@ -78,25 +78,25 @@ def clean_environment():
 @pytest.fixture
 def memory_storage():
     """Provide a memory storage instance for testing."""
-    from fast_crewai import RustMemoryStorage
+    from fast_crewai import AcceleratedMemoryStorage
 
-    return RustMemoryStorage()
+    return AcceleratedMemoryStorage(use_rust=False)
 
 
 @pytest.fixture
 def tool_executor():
     """Provide a tool executor instance for testing."""
-    from fast_crewai import RustToolExecutor
+    from fast_crewai import AcceleratedToolExecutor
 
-    return RustToolExecutor()
+    return AcceleratedToolExecutor(use_rust=False)
 
 
 @pytest.fixture
 def task_executor():
     """Provide a task executor instance for testing."""
-    from fast_crewai import RustTaskExecutor
+    from fast_crewai import AcceleratedTaskExecutor
 
-    return RustTaskExecutor()
+    return AcceleratedTaskExecutor(use_rust=False)
 
 
 @pytest.fixture

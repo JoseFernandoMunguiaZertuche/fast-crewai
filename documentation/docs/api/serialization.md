@@ -229,3 +229,8 @@ def safe_deserialize(json_str: str) -> Optional[AgentMessage]:
 3. **SIMD**: Hardware-accelerated string processing where available
 4. **Stack allocation**: Efficient memory usage for small messages
 5. **No GC pressure**: Less Python object creation means less garbage collection
+
+
+## Dictionary and equality helpers
+
+`AgentMessage.to_dict()` returns the five fields as a plain dict, `AgentMessage.from_dict(data)` builds a message from one, and two messages with equal fields compare equal regardless of whether they are backed by Rust or Python.

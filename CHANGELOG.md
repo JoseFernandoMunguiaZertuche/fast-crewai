@@ -10,6 +10,7 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 ## [Unreleased]
 
 ### Added
+- `fast-crewai --version` and `fast-crewai status --json`.
 
 - Add this changelog and a supported-versions policy covering 0.x versioning,
   CrewAI and Python support, and deprecation notices ([#32](https://github.com/neul-labs/fast-crewai/issues/32)).

@@ -7,6 +7,7 @@ This module provides command-line utilities for working with the accelerated com
 import argparse
 import sys
 
+from . import __version__
 from .benchmark import run_benchmarks
 from .utils import (
     get_acceleration_status,
@@ -33,13 +34,23 @@ Commands:
     parser.add_argument(
         "command", choices=["status", "env", "bench", "info"], help="Command to execute"
     )
+    parser.add_argument("--version", action="version", version=f"fast-crewai {__version__}")
 
     parser.add_argument("--verbose", "-v", action="store_true", help="Enable verbose output")
+    parser.add_argument(
+        "--json",
+        dest="json_arg",
+        nargs="?",
+        const=True,
+        default=None,
+        metavar="PATH",
+        help="status: print JSON; bench: also write results to PATH",
+    )
 
     args = parser.parse_args()
 
     if args.command == "status":
-        status_cmd(args.verbose)
+        status_cmd(args.verbose, as_json=bool(args.json_arg))
     elif args.command == "env":
         env_cmd(args.verbose)
     elif args.command == "bench":
@@ -48,8 +59,26 @@ Commands:
         info_cmd(args.verbose)
 
 
-def status_cmd(verbose=False):
+def status_cmd(verbose=False, as_json=False):
     """Check acceleration component status."""
+    if as_json:
+        import json
+
+        components = get_acceleration_status()
+        try:
+            from .shim import get_shim_status
+
+            shim_status = get_shim_status()
+        except Exception:
+            shim_status = {}
+        payload = {
+            "fast_crewai_version": __version__,
+            "rust_extension": is_acceleration_available(),
+            "components": components,
+            "shim": shim_status,
+        }
+        print(json.dumps(payload, default=str))
+        return
     print("CrewAI Accelerate Status")
     print("=" * 30)
 

@@ -36,6 +36,7 @@ See the Status note above: today the shim imports cleanly but does not accelerat
 
 ```bash
 fast-crewai status --verbose
+fast-crewai status --json
 ```
 
 or from Python:

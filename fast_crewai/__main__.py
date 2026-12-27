@@ -35,6 +35,12 @@ Commands:
     )
 
     parser.add_argument("--verbose", "-v", action="store_true", help="Enable verbose output")
+    parser.add_argument(
+        "--json",
+        dest="json_path",
+        metavar="PATH",
+        help="For 'bench': also write machine-readable results to PATH",
+    )
 
     args = parser.parse_args()
 
@@ -43,7 +49,7 @@ Commands:
     elif args.command == "env":
         env_cmd(args.verbose)
     elif args.command == "bench":
-        bench_cmd(args.verbose)
+        bench_cmd(args.verbose, json_path=args.json_path)
     elif args.command == "info":
         info_cmd(args.verbose)
 
@@ -120,7 +126,7 @@ def env_cmd(verbose=False):
                 print(f"  {key}: {value}")
 
 
-def bench_cmd(verbose=False):
+def bench_cmd(verbose=False, json_path=None):
     """Run performance benchmarks."""
     import json
 
@@ -132,6 +138,23 @@ def bench_cmd(verbose=False):
         if verbose:
             print("\nDetailed Results:")
             print(json.dumps(results, indent=2))
+        if json_path:
+            import platform
+            from datetime import datetime, timezone
+
+            import fast_crewai
+
+            payload = {
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "python": platform.python_version(),
+                "platform": platform.platform(),
+                "fast_crewai": getattr(fast_crewai, "__version__", "unknown"),
+                "rust_available": is_acceleration_available(),
+                "results": results,
+            }
+            with open(json_path, "w") as f:
+                json.dump(payload, f, indent=2, default=str)
+            print(f"Wrote benchmark results to {json_path}")
     except Exception as e:
         print(f"Error running benchmarks: {e}")
         sys.exit(1)

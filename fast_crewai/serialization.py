@@ -173,10 +173,10 @@ class AgentMessage:
                     timestamp=rust_message.timestamp,
                     use_rust=use_rust,
                 )
-            except ValueError:
-                raise
             except Exception as e:
-                # Fallback to Python implementation on error
+                # Fallback to Python implementation on error (e.g. negative
+                # timestamps that the Rust u64 field rejects). The Python
+                # path validates the JSON and raises ValueError as needed.
                 _logger.debug("Rust deserialization failed, using Python fallback: %s", e)
 
         # Python implementation

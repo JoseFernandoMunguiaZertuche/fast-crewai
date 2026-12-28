@@ -10,6 +10,10 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 ## [Unreleased]
 
 ### Added
+
+- `fast-crewai bench --json` and a main-branch CI benchmark job.
+
+### Added
 - `fast-crewai bench --json PATH` and a CI benchmark job that uploads the results.
 
 - Add this changelog and a supported-versions policy covering 0.x versioning,

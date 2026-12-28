@@ -8,9 +8,7 @@ def test_bench_json(tmp_path, monkeypatch):
     from fast_crewai import __main__ as cli
 
     monkeypatch.setattr(cli, "run_benchmarks", lambda: {"serialization": {"ms": 1}})
-    monkeypatch.setattr(
-        sys, "argv", ["fast-crewai", "bench", "--json", str(tmp_path / "out.json")]
-    )
+    monkeypatch.setattr(sys, "argv", ["fast-crewai", "bench", "--json", str(tmp_path / "out.json")])
     cli.main()
     payload = json.loads((tmp_path / "out.json").read_text())
     assert payload["results"] == {"serialization": {"ms": 1}}

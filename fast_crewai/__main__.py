@@ -126,6 +126,21 @@ def env_cmd(verbose=False):
                 print(f"  {key}: {value}")
 
 
+def _cpu_model():
+    """Return the CPU model name when the platform exposes one."""
+    import platform
+
+    if sys.platform.startswith("linux"):
+        try:
+            with open("/proc/cpuinfo") as f:
+                for line in f:
+                    if line.startswith("model name"):
+                        return line.split(":", 1)[1].strip()
+        except OSError:
+            pass
+    return platform.processor() or platform.machine()
+
+
 def bench_cmd(verbose=False, json_path=None):
     """Run performance benchmarks."""
     import json
@@ -140,15 +155,31 @@ def bench_cmd(verbose=False, json_path=None):
             print(json.dumps(results, indent=2))
         if json_path:
             import platform
+            import subprocess
             from datetime import datetime, timezone
+            from importlib import metadata
 
             import fast_crewai
+
+            try:
+                crewai_version = metadata.version("crewai")
+            except metadata.PackageNotFoundError:
+                crewai_version = None
+            try:
+                rust_version = subprocess.check_output(
+                    ["rustc", "--version"], text=True, stderr=subprocess.DEVNULL
+                ).strip()
+            except (OSError, subprocess.SubprocessError):
+                rust_version = None
 
             payload = {
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "python": platform.python_version(),
                 "platform": platform.platform(),
+                "crewai": crewai_version,
                 "fast_crewai": getattr(fast_crewai, "__version__", "unknown"),
+                "rust_version": rust_version,
+                "cpu_model": _cpu_model(),
                 "rust_available": is_acceleration_available(),
                 "results": results,
             }

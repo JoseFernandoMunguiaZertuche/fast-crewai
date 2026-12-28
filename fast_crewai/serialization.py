@@ -231,15 +231,30 @@ class AgentMessage:
                     timestamp=rust_message.timestamp,
                     use_rust=use_rust,
                 )
-            except Exception as e:
-                # Fallback to Python implementation on error
+            except ValueError as e:
+                if "invalid value" not in str(e):
+                    # Malformed JSON, a non-object value or a missing field:
+                    # serde already raised the same ValueError the Python path
+                    # would, so report it without parsing the input again.
+                    raise
+                # A negative timestamp overflows the Rust u64 field. The
+                # Python implementation can represent it, so fall through to it.
                 _logger.debug("Rust deserialization failed, using Python fallback: %s", e)
 
         # Python implementation
         try:
             data = json.loads(json_str)
         except json.JSONDecodeError as e:
-            raise ValueError(f"Invalid JSON: {e}")
+            raise ValueError(f"Invalid JSON: {e}") from None
+        if not isinstance(data, dict):
+            raise ValueError("Expected a JSON object")
+        missing = [
+            field
+            for field in ("id", "sender", "recipient", "content", "timestamp")
+            if field not in data
+        ]
+        if missing:
+            raise ValueError(f"Missing required field(s): {', '.join(missing)}")
 
         return cls(
             id=data["id"],

@@ -11,6 +11,10 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 
 ### Added
 
+- Add `AgentMessage.to_dict()` and `AgentMessage.from_dict()`, and compare
+  messages by their five fields with `__eq__` (messages are unhashable, as
+  the fields are mutable)
+  ([#96](https://github.com/neul-labs/fast-crewai/issues/96)).
 - Add this changelog and a supported-versions policy covering 0.x versioning,
   CrewAI and Python support, and deprecation notices ([#32](https://github.com/neul-labs/fast-crewai/issues/32)).
 - Add an expanded MkDocs documentation site, contribution and security guides,
@@ -90,6 +94,8 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 - Raise `ValueError` consistently when `AgentMessage.from_json()` gets malformed
   JSON, a non-object or an object missing required fields
   ([#95](https://github.com/neul-labs/fast-crewai/issues/95)).
+- Report the same stats keys from the Rust and Python tool and task executors
+  ([#88](https://github.com/neul-labs/fast-crewai/issues/88)).
 
 ## [0.1.5] - 2026-05-06
 

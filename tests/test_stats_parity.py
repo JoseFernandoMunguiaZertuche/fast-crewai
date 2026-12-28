@@ -1,7 +1,5 @@
 """Rust and Python stats paths expose the same keys."""
 
-import pytest
-
 from fast_crewai.tasks import AcceleratedTaskExecutor
 from fast_crewai.tools import AcceleratedToolExecutor
 

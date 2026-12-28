@@ -87,6 +87,8 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 - Drop the oldest results when the Python tool cache is full, so it stays within
   `cache_max_size` even when no entry has expired
   ([#65](https://github.com/neul-labs/fast-crewai/issues/65)).
+- Report the same stats keys from the Rust and Python tool and task executors
+  ([#88](https://github.com/neul-labs/fast-crewai/issues/88)).
 
 ## [0.1.5] - 2026-05-06
 

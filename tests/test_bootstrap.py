@@ -19,6 +19,8 @@ def test_bootstrap_runs_script(tmp_path):
 
 
 def test_bootstrap_without_args_exits_2():
-    proc = subprocess.run([sys.executable, "-m", "fast_crewai.bootstrap"], capture_output=True, text=True)
+    proc = subprocess.run(
+        [sys.executable, "-m", "fast_crewai.bootstrap"], capture_output=True, text=True
+    )
     assert proc.returncode == 2
     assert "Usage:" in proc.stdout

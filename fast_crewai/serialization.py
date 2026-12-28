@@ -186,7 +186,9 @@ class AgentMessage:
         if not isinstance(data, dict):
             raise ValueError("Message JSON must be an object")
 
-        missing = [key for key in ("id", "sender", "recipient", "content", "timestamp") if key not in data]
+        missing = [
+            key for key in ("id", "sender", "recipient", "content", "timestamp") if key not in data
+        ]
         if missing:
             raise ValueError(f"Message JSON is missing required fields: {', '.join(missing)}")
 

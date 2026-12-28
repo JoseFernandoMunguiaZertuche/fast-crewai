@@ -23,6 +23,8 @@ def _tool_stats_keys(use_rust: bool) -> set:
     tool = tools_module.AcceleratedToolExecutor(use_rust=use_rust)
     tool.execute_tool("demo", {"a": 1}, use_cache=True)
     tool.execute_tool("demo", {"a": 1}, use_cache=True)
+    if use_rust:
+        assert tool._use_rust
     return set(tool.get_stats())
 
 
@@ -34,6 +36,8 @@ def _task_stats_keys(use_rust: bool) -> set:
     tasks.register_task("two", [])
     tasks.mark_started("two")
     tasks.mark_failed("two", "boom")
+    if use_rust:
+        assert tasks._use_rust
     return set(tasks.get_stats())
 
 

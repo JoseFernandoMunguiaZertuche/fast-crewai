@@ -451,9 +451,6 @@ class AcceleratedTaskExecutor:
                 self._use_rust = False
                 return task_ids  # Just return the IDs
         else:
-            import time
-            start_time = time.monotonic()
-            self._stats["total_execution_time_ms"] += int((time.monotonic() - start_time) * 1000)
             return task_ids  # Python doesn't have true concurrent execution here
 
     def get_stats(self) -> dict:

@@ -279,6 +279,7 @@ def _patch_task_components() -> tuple[int, int]:
     """Task and Crew passthrough classes are deprecated and no longer patched."""
     return 0, 0
 
+
 def _patch_database_components() -> tuple[int, int]:
     """Patch database-related components."""
     patches_applied = 0

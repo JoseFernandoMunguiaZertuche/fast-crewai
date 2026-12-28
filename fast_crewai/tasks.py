@@ -7,8 +7,8 @@ and Crew classes with performance optimizations while maintaining full API compa
 
 import inspect
 import logging
-import time
 import os
+import time
 from typing import Any, Optional
 
 from ._constants import HAS_ACCELERATION_IMPLEMENTATION
@@ -456,9 +456,7 @@ class AcceleratedTaskExecutor:
             try:
                 return task_ids  # Python doesn't have true concurrent execution here
             finally:
-                self._stats["total_execution_time_ms"] += int(
-                    (time.perf_counter() - start) * 1000
-                )
+                self._stats["total_execution_time_ms"] += int((time.perf_counter() - start) * 1000)
 
     def get_stats(self) -> dict:
         """Get execution statistics."""

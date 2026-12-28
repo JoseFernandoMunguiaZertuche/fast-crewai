@@ -12,6 +12,7 @@ import warnings
 from typing import Any, Optional
 
 from ._constants import HAS_ACCELERATION_IMPLEMENTATION
+from .tools import _PASSTHROUGH_DEPRECATION
 
 # Configure module logger
 _logger = logging.getLogger(__name__)
@@ -52,9 +53,7 @@ def create_accelerated_task():
             def __init__(self, *args, **kwargs):
                 """Initialize (deprecated passthrough)."""
                 warnings.warn(
-                    "AcceleratedTask is deprecated and will be removed in a future minor release. "
-                    "It only calls CrewAI's own methods and adds no acceleration; subclass "
-                    "CrewAI's Task directly instead.",
+                    _PASSTHROUGH_DEPRECATION.format(name="AcceleratedTask", base="Task"),
                     DeprecationWarning,
                     stacklevel=2,
                 )
@@ -120,9 +119,7 @@ def create_accelerated_crew():
             def __init__(self, *args, **kwargs):
                 """Initialize (deprecated passthrough)."""
                 warnings.warn(
-                    "AcceleratedCrew is deprecated and will be removed in a future minor release. "
-                    "It only calls CrewAI's own methods and adds no acceleration; subclass "
-                    "CrewAI's Crew directly instead.",
+                    _PASSTHROUGH_DEPRECATION.format(name="AcceleratedCrew", base="Crew"),
                     DeprecationWarning,
                     stacklevel=2,
                 )

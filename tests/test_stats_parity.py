@@ -1,6 +1,6 @@
 def test_stats_keys_match_python_paths():
-    from fast_crewai.tools import AcceleratedToolExecutor
     from fast_crewai.tasks import AcceleratedTaskExecutor
+    from fast_crewai.tools import AcceleratedToolExecutor
 
     tool = AcceleratedToolExecutor(use_rust=False)
     tool.execute_tool("demo", {"a": 1}, use_cache=True)

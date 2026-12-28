@@ -13,5 +13,7 @@ def test_round_trip_and_equality():
         "content": "hi",
         "timestamp": 123,
     }
-    rust_msg = AgentMessage(id="1", sender="a", recipient="b", content="hi", timestamp=123, use_rust=True)
+    rust_msg = AgentMessage(
+        id="1", sender="a", recipient="b", content="hi", timestamp=123, use_rust=True
+    )
     assert rust_msg == msg

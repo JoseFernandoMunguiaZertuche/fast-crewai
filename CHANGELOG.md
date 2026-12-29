@@ -47,6 +47,10 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 
 ### Fixed
 
+- `AcceleratedTaskExecutor.execute_task` now waits for a free slot with an
+  `asyncio.Semaphore` instead of raising `Exception("Maximum concurrent tasks limit
+  reached")` when `max_concurrent_tasks` calls are already running
+  ([#92](https://github.com/neul-labs/fast-crewai/issues/92)).
 - `enable_acceleration(verbose=True)` no longer logs speed-up figures for patches
   CrewAI does not use; it logs the status summary instead
   ([#2](https://github.com/neul-labs/fast-crewai/issues/2)).

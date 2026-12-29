@@ -1,9 +1,10 @@
 import warnings
 
+import pytest
 
+
+@pytest.mark.integration
 def test_deprecated_task_and_crew_warn():
-    import pytest
-
     pytest.importorskip("crewai")
     from crewai import Agent, Task
 
@@ -15,6 +16,6 @@ def test_deprecated_task_and_crew_warn():
         task = Task(description="test", expected_output="test", agent=agent)
         AcceleratedTask(description="test", expected_output="test")
         AcceleratedCrew(agents=[agent], tasks=[task])
-    messages = [str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)]
-    assert any("AcceleratedTask" in m for m in messages)
-    assert any("AcceleratedCrew" in m for m in messages)
+    deprecations = [str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)]
+    assert len([m for m in deprecations if "AcceleratedTask" in m]) == 1
+    assert len([m for m in deprecations if "AcceleratedCrew" in m]) == 1

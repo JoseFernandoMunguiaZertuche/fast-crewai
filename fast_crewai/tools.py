@@ -72,7 +72,7 @@ def accelerate_tool_execution(func: Callable) -> Callable:
 
 _PASSTHROUGH_DEPRECATION = (
     "{name} is deprecated and will be removed in a future minor release. It only "
-    "calls CrewAI's own methods and adds no acceleration; subclass CrewAI's class "
+    "calls CrewAI's own methods and adds no acceleration; subclass CrewAI's {base} "
     "directly instead."
 )
 
@@ -99,7 +99,7 @@ def create_accelerated_base_tool():
             def __init__(self, *args, **kwargs):
                 """Initialize (deprecated passthrough)."""
                 warnings.warn(
-                    _PASSTHROUGH_DEPRECATION.format(name="AcceleratedBaseTool"),
+                    _PASSTHROUGH_DEPRECATION.format(name="AcceleratedBaseTool", base="class"),
                     DeprecationWarning,
                     stacklevel=2,
                 )
@@ -175,7 +175,7 @@ def create_accelerated_structured_tool():
             def __init__(self, *args, **kwargs):
                 """Initialize (deprecated passthrough)."""
                 warnings.warn(
-                    _PASSTHROUGH_DEPRECATION.format(name="AcceleratedStructuredTool"),
+                    _PASSTHROUGH_DEPRECATION.format(name="AcceleratedStructuredTool", base="class"),
                     DeprecationWarning,
                     stacklevel=2,
                 )

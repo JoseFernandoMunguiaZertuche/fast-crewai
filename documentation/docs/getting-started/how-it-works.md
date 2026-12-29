@@ -47,11 +47,11 @@ def _monkey_patch_class(module_path: str, class_name: str, new_class: Any) -> bo
 | `LongTermMemory` | `AcceleratedMemoryStorage` |
 | `EntityMemory` | `AcceleratedMemoryStorage` |
 | `LTMSQLiteStorage` | `AcceleratedSQLiteWrapper` |
-| `Task` | `AcceleratedTask` |
-| `Crew` | `AcceleratedCrew` |
 
 CrewAI's tool classes are not replaced. `AcceleratedToolExecutor` can be used directly for
 result caching and argument validation ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).
+`AcceleratedTask` and `AcceleratedCrew` are deprecated passthroughs and are not patched either; their
+methods only call CrewAI's own ([#93](https://github.com/neul-labs/fast-crewai/issues/93)).
 
 `fast_crewai.shim.get_shim_status()` reports, for the installed CrewAI version, which of these
 targets exist, which were replaced, and which CrewAI modules still use the original class. On

@@ -71,9 +71,9 @@ See [BENCHMARK.md](BENCHMARK.md) for detailed performance data.
 
 ## 🤝 How It Works
 
-The shim uses **monkey patching**: `import fast_crewai.shim` replaces CrewAI classes (memory storage, SQLite storage, `Task`, `Crew`) in the modules that define them. It does not patch CrewAI's tool classes ([#38](https://github.com/neul-labs/fast-crewai/issues/38)).
+The shim uses **monkey patching**: `import fast_crewai.shim` replaces CrewAI classes (memory storage, SQLite storage) in the modules that define them. It does not patch CrewAI's tool classes ([#38](https://github.com/neul-labs/fast-crewai/issues/38)) or the deprecated `Task`/`Crew` wrappers.
 
-That replacement does not reach the names CrewAI already imported, such as `crewai.Task` or the memory classes `crewai.crew` uses, so CrewAI keeps running its own classes. `get_shim_status()` checks this for every patch target. The `Task` and `Crew` wrappers also only call CrewAI's own methods. Making the shim effective on current CrewAI is tracked in [#2](https://github.com/neul-labs/fast-crewai/issues/2).
+That replacement does not reach the names CrewAI already imported, such as the memory classes `crewai.crew` uses, so CrewAI keeps running its own classes. `get_shim_status()` checks this for every patch target. Making the shim effective on current CrewAI is tracked in [#2](https://github.com/neul-labs/fast-crewai/issues/2).
 
 To use the Rust code paths today, call the components directly:
 

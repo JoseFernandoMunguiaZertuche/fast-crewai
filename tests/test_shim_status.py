@@ -189,6 +189,9 @@ class TestWarning:
         assert status["crewai_version"]
         assert status["supported_crewai_range"] == shim.SUPPORTED_CREWAI_RANGE
         assert not any(p["target"].startswith("crewai.tools.") for p in status["patches"])
+        assert not any(
+            p["target"].startswith(("crewai.task.", "crewai.crew.")) for p in status["patches"]
+        )
         for patch in status["patches"]:
             assert set(patch) == {
                 "component",

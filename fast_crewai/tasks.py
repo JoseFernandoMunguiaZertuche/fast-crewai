@@ -169,8 +169,7 @@ class AcceleratedTaskExecutor:
     High-performance task execution engine using Rust backend.
 
     This class provides a standalone task executor with async support,
-    dependency tracking, and performance improvements. Note: For task
-    acceleration within CrewAI, use AcceleratedTask and AcceleratedCrew instead.
+    dependency tracking, and performance improvements.
 
     Features:
     - Task dependency tracking and topological sorting

@@ -11,6 +11,8 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 
 ### Added
 
+- Add `fast-crewai --version` and `fast-crewai status --json`
+  ([#75](https://github.com/neul-labs/fast-crewai/issues/75)).
 - Add `AgentMessage.to_dict()` and `AgentMessage.from_dict()`, and compare
   messages by their five fields with `__eq__` (messages are unhashable, as
   the fields are mutable)

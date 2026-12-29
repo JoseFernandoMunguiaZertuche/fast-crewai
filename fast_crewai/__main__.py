@@ -5,8 +5,12 @@ This module provides command-line utilities for working with the accelerated com
 """
 
 import argparse
+import contextlib
+import json
 import sys
+from importlib.metadata import PackageNotFoundError, version
 
+from . import __version__
 from .benchmark import run_benchmarks
 from .utils import (
     get_acceleration_status,
@@ -14,6 +18,14 @@ from .utils import (
     get_performance_improvements,
     is_acceleration_available,
 )
+
+
+def _installed_version():
+    """The published version, or ``__version__`` when the package isn't installed."""
+    try:
+        return version("fast-crewai")
+    except PackageNotFoundError:
+        return __version__
 
 
 def main():
@@ -35,11 +47,20 @@ Commands:
     )
 
     parser.add_argument("--verbose", "-v", action="store_true", help="Enable verbose output")
+    parser.add_argument("--json", action="store_true", help="Print status as one JSON object")
+    parser.add_argument(
+        "--version", action="version", version=f"fast-crewai {_installed_version()}"
+    )
 
     args = parser.parse_args()
+    if args.json and args.command != "status":
+        parser.error("--json is only supported by the status command")
 
     if args.command == "status":
-        status_cmd(args.verbose)
+        if args.json:
+            status_json_cmd()
+        else:
+            status_cmd(args.verbose)
     elif args.command == "env":
         env_cmd(args.verbose)
     elif args.command == "bench":
@@ -71,11 +92,27 @@ def status_cmd(verbose=False):
             print(f"  {key}: {value}")
 
 
-def _print_shim_status(verbose=False):
-    """Show what ``import fast_crewai.shim`` changes on the installed CrewAI."""
+def status_json_cmd():
+    """Print the acceleration and shim status as one JSON object.
+
+    The four top-level keys are stable. ``components`` and ``shim`` may gain keys.
+    """
+    # Anything printed while CrewAI is imported and patched must not corrupt the JSON.
+    with contextlib.redirect_stdout(sys.stderr):
+        available = is_acceleration_available()
+        report = {
+            "fast_crewai_version": _installed_version(),
+            "rust_extension": available,
+            "components": get_acceleration_status().get("components", {}),
+            "shim": _shim_status(),
+        }
+    print(json.dumps(report, indent=2))
+
+
+def _shim_status():
+    """The shim status, after enabling the shim if CrewAI is installed."""
     import warnings
 
-    print("\nShim on the installed CrewAI:")
     with warnings.catch_warnings():
         # The summary printed below says the same thing as the warning.
         warnings.simplefilter("ignore")
@@ -86,6 +123,13 @@ def _print_shim_status(verbose=False):
             enable_acceleration()
             status = get_shim_status()
 
+    return status
+
+
+def _print_shim_status(verbose=False):
+    """Show what ``import fast_crewai.shim`` changes on the installed CrewAI."""
+    print("\nShim on the installed CrewAI:")
+    status = _shim_status()
     print(f"  CrewAI version: {status['crewai_version'] or 'not installed'}")
     print(f"  Supported CrewAI range: {status['supported_crewai_range']}")
     accelerated = ", ".join(status["accelerated_components"]) or "none"
@@ -122,8 +166,6 @@ def env_cmd(verbose=False):
 
 def bench_cmd(verbose=False):
     """Run performance benchmarks."""
-    import json
-
     print("Running CrewAI Rust Integration Benchmarks...")
     print("=" * 45)
 

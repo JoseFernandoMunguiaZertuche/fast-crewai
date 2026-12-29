@@ -200,6 +200,7 @@ class AcceleratedTaskExecutor:
         """
         self.max_concurrent_tasks = max_concurrent_tasks
         self._semaphore = None
+        self._semaphore_loop = None
 
         # Check if Rust implementation should be used
         if use_rust is None:
@@ -498,8 +499,12 @@ class AcceleratedTaskExecutor:
         Returns:
             Result of the task execution
         """
-        if self._semaphore is None:
+        loop = asyncio.get_running_loop()
+        if self._semaphore is None or self._semaphore_loop is not loop:
+            # A Semaphore binds to the loop where it first waits, so an executor
+            # reused in a later event loop needs a fresh one.
             self._semaphore = asyncio.Semaphore(self.max_concurrent_tasks)
+            self._semaphore_loop = loop
         async with self._semaphore:
             self._active_tasks += 1
             try:

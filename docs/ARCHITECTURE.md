@@ -150,7 +150,6 @@ pub fn search(&self, query: &str, limit: usize) -> PyResult<Vec<String>> {
 ```
 
 **Planned Optimizations:**
-- Rust-backed string matching
 - Parallel search with rayon
 - Memory-mapped storage for large datasets
 - Custom similarity algorithms
@@ -442,7 +441,7 @@ def save(self, value: Any, metadata: Optional[Dict[str, Any]] = None) -> None:
 
 | Operation | Python | Rust | Improvement |
 |-----------|---------|------|-------------|
-| Memory Search | O(n) | O(n) Rust loop | Small constant factor |
+| Memory Search | O(n) | O(n) Rust loop | Not measured ([#3](https://github.com/neul-labs/fast-crewai/issues/3)) |
 | Tool Execution | O(1) + GIL | O(1) no GIL | 2-5x reduced overhead |
 | Task Concurrency | Limited by GIL | True parallelism | 3-5x better utilization |
 | Serialization | O(n) object creation | O(n) zero-copy | 5-10x reduced allocation |
@@ -455,7 +454,7 @@ Python Implementation:     Rust Implementation:
 │ Python Objects      │    │ Raw Data            │
 │ ├─ Wrapper Objects  │    │ ├─ Contiguous Memory│
 │ ├─ Reference Counts │    │ ├─ Zero Allocation  │
-│ ├─ Type Information │    │ └─ Rust Search Loop  │
+│ ├─ Type Information │    │ └─ Rust Search Loop │
 │ └─ GC Overhead      │    └─ No GC Overhead    │
 └─────────────────────┘    └─────────────────────┘
      ~5x Memory                  Baseline

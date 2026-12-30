@@ -28,17 +28,17 @@ task = Task(
 crew = Crew(
     agents=[agent],
     tasks=[task],
-    memory=True  # Memory operations are now accelerated!
+    memory=True
 )
 
 result = crew.kickoff()
 ```
 
-That's it! Your CrewAI code now benefits from Rust-powered acceleration.
+Your CrewAI code runs as before. On current CrewAI versions the shim does not accelerate any CrewAI code path yet (see the README status note), so use the Rust components directly, as shown below.
 
 ## What Gets Accelerated
 
-When you import `fast_crewai.shim`, these CrewAI components are automatically replaced with faster Rust implementations:
+These Rust components work when you use them directly:
 
 | Component | Acceleration |
 |-----------|--------------|

@@ -142,7 +142,7 @@ class AcceleratedMemoryStorage:
 
 ### Memory Storage
 
-term-frequency cosine search implementation:
+Term-frequency cosine search implementation:
 
 ```rust
 pub fn search(&self, query: &str, limit: usize) -> PyResult<Vec<String>> {
@@ -325,7 +325,7 @@ def save(self, value: Any, metadata: Optional[Dict] = None) -> None:
 
 | Operation | Python | Rust | Improvement |
 |-----------|--------|------|-------------|
-| Memory Search | O(n) | O(n) with optimizations | 10-20x constant factor |
+| Memory Search | O(n) | O(n) Rust loop | Not measured ([#3](https://github.com/neul-labs/fast-crewai/issues/3)) |
 | Tool Execution | O(1) + GIL | O(1) no GIL | 2-5x reduced overhead |
 | Task Concurrency | Limited by GIL | True parallelism | 3-5x better utilization |
 | Serialization | O(n) object creation | O(n) zero-copy | 5-10x reduced allocation |
@@ -338,7 +338,7 @@ Python Implementation:     Rust Implementation:
 │ Python Objects      │    │ Raw Data            │
 │ ├─ Wrapper Objects  │    │ ├─ Contiguous Memory│
 │ ├─ Reference Counts │    │ ├─ Zero Allocation  │
-│ ├─ Type Information │    │ └─ Rust Search Loop  │
+│ ├─ Type Information │    │ └─ Rust Search Loop │
 │ └─ GC Overhead      │    └─ No GC Overhead    │
 └─────────────────────┘    └─────────────────────┘
      ~5x Memory                  Baseline

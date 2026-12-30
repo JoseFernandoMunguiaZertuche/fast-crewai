@@ -33,8 +33,10 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
   ([#26](https://github.com/neul-labs/fast-crewai/pull/26)).
 
 ### Changed
-- Removed unsupported claims (SIMD, TF-IDF, shim replacement) from the docs and corrected the mkdocs site metadata.
 
+- Remove unsupported SIMD and TF-IDF claims from the docs, stop the quick start and memory
+  guide from saying the shim speeds up CrewAI itself, and correct the MkDocs site metadata
+  ([#118](https://github.com/neul-labs/fast-crewai/issues/118)).
 - `AcceleratedTaskExecutor.mark_started()`, `mark_completed()` and `mark_failed()` now raise `ValueError` for unknown task IDs on both the Rust and Python paths.
 - Standardize Neul Labs project metadata, documentation links, and navigation.
 - Clarify the README's CrewAI compatibility and performance claims.

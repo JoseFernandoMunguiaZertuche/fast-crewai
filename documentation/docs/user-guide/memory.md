@@ -1,6 +1,6 @@
 # Memory Acceleration
 
-Fast-CrewAI provides high-performance memory storage with term-frequency cosine search, replacing CrewAI's default memory implementations.
+Fast-CrewAI provides a Rust memory store with term-frequency cosine search. Use it directly: on current CrewAI versions the shim does not make CrewAI's own memory use it (see the README status note).
 
 ## Overview
 
@@ -108,7 +108,7 @@ for i, result in enumerate(results):
     print(f"   Score: {result.get('score', 'N/A')}")
 ```
 
-## term-frequency Search Algorithm
+## Term-frequency search algorithm
 
 Fast-CrewAI uses term-frequency cosine similarity (no IDF term) for semantic search:
 

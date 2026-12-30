@@ -177,9 +177,8 @@ print(f"After reset: {len(storage.get_all())} documents")
 
 The term-frequency cosine similarity algorithm works as follows:
 
-1. **Term Frequency (TF)**: Counts how often each word appears in a document
-2. **Inverse Document Frequency (IDF)**: Weights words by their rarity across all documents
-3. **Cosine Similarity**: Computes the angle between query and document vectors
+1. **Term Frequency (TF)**: Counts how often each word appears in the query and in each document
+2. **Cosine Similarity**: Computes the angle between query and document vectors
 
 This provides semantic matching rather than exact keyword matching.
 

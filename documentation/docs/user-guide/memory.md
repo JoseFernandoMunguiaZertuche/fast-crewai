@@ -112,9 +112,8 @@ for i, result in enumerate(results):
 
 Fast-CrewAI uses term-frequency cosine similarity (no IDF term) for semantic search:
 
-1. **Term Frequency (TF)**: How often a term appears in a document
-2. **Inverse Document Frequency (IDF)**: How unique a term is across all documents
-3. **Cosine Similarity**: Measures the angle between query and document vectors
+1. **Term Frequency (TF)**: How often a term appears in the query and in each document
+2. **Cosine Similarity**: Measures the angle between query and document vectors
 
 This provides better semantic matching than simple keyword matching.
 

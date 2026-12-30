@@ -81,6 +81,13 @@ To use the Rust code paths today, call the components directly:
 from fast_crewai import AcceleratedMemoryStorage, AcceleratedSQLiteWrapper, AgentMessage
 ```
 
+Runnable scripts for each component are in [`examples/`](examples/):
+
+- [`messages.py`](examples/messages.py): serialize messages one at a time and in batches
+- [`fts_search.py`](examples/fts_search.py): full-text search with BM25 ranking
+- [`task_graph.py`](examples/task_graph.py): run tasks in dependency order
+- [`tool_cache.py`](examples/tool_cache.py): validate tool arguments and cache results
+
 ## 📦 Installation
 
 ### Get Started Quickly

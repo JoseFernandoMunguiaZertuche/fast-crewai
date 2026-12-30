@@ -10,8 +10,10 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 ## [Unreleased]
 
 ### Added
-- Added runnable `examples/` for the Rust components with a subprocess test.
 
+- Add runnable `examples/` scripts for the Rust components, with a test that runs
+  each one with and without the Rust extension
+  ([#119](https://github.com/neul-labs/fast-crewai/issues/119)).
 - Add `AgentMessage.to_dict()` and `AgentMessage.from_dict()`, and compare
   messages by their five fields with `__eq__` (messages are unhashable, as
   the fields are mutable)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, serialize and batch-deserialize AgentMessages."""
+"""Round-trip an AgentMessage through JSON, then a batch of message dicts."""
 
 from fast_crewai import AgentMessage, RustSerializer
 
@@ -14,6 +14,9 @@ def main() -> None:
     )
     print("implementation:", message.implementation)
 
+    restored = AgentMessage.from_json(message.to_json())
+    print("message round trip:", restored.content, restored == message)
+
     payloads = [
         {
             "id": f"msg-{i}",
@@ -27,7 +30,7 @@ def main() -> None:
     serializer = RustSerializer()
     encoded = serializer.serialize_batch(payloads)
     decoded = serializer.deserialize_batch(encoded)
-    print("round trip:", [item["content"] for item in decoded])
+    print("batch round trip:", [item["content"] for item in decoded])
 
 
 if __name__ == "__main__":

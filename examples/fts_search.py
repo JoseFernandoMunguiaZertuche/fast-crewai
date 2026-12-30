@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Save ten memories into a temporary database and search them with FTS."""
 
+import gc
 import tempfile
 from pathlib import Path
 
@@ -34,9 +35,11 @@ def main() -> None:
         # better match. The Python fallback does not rank, so every rank is 0.0.
         for result in db.search_memories_fts("deploy", limit=5):
             print(f"{result['rank']:.3f}", result["task_description"])
-        # Release the database handle before TemporaryDirectory removes the
-        # directory; Windows refuses to delete an open database file.
+        # Release the database before TemporaryDirectory removes the directory;
+        # Windows refuses to delete an open database file. The Python fallback only
+        # closes its connections when they are garbage collected.
         del db
+        gc.collect()
 
 
 if __name__ == "__main__":

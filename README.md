@@ -38,6 +38,11 @@ See the Status note above: today the shim imports cleanly but does not accelerat
 fast-crewai status --verbose
 ```
 
+For bug reports and CI, `fast-crewai status --json` prints the fast-crewai version,
+whether the Rust extension is loaded, its components and the shim status as one JSON
+object, and `fast-crewai --version` prints the version. The four top-level keys are
+stable; `components` and `shim` may gain keys.
+
 or from Python:
 
 ```python
